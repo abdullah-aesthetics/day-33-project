@@ -1,0 +1,108 @@
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #1c2430;
+  --muted: #5b6676;
+  --line: #cfd6df;
+  --accent: #0f6b6b;
+  --accent-dark: #0a4e4e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.02em; }
+.intro { margin: 0 0 24px; color: var(--muted); }
+
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+.field label { display: block; margin-bottom: 6px; font-weight: 600; }
+.field input, .field select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.field input:focus-visible, .field select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid #7cc4c4;
+  outline-offset: 2px;
+}
+
+.count { margin: 20px 0 8px; color: var(--muted); }
+
+.no-results {
+  margin: 12px 0;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+}
+.no-results p { margin: 0 0 12px; font-weight: 600; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+button:hover { background: var(--accent-dark); }
+
+.results { display: grid; gap: 12px; margin-top: 12px; }
+
+.resource {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+.resource-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.resource h2 { margin: 0; font-size: 1.15rem; }
+.resource p { margin: 6px 0 12px; color: var(--muted); }
+.resource-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.resource a { color: var(--accent); font-weight: 600; }
+
+.badge {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #dcefef;
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.level { color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 540px) {
+  .page { padding: 24px 16px 40px; }
+  .controls { grid-template-columns: 1fr; }
+  .field input, .field select, button { min-height: 44px; }
+}
+
+[hidden] { display: none !important; }
